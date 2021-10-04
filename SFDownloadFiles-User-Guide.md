@@ -45,15 +45,15 @@ So for the following (which is 3 Case Ids putting all documents related to each 
 | 000002    | 500xxxxxxxxxxx2AAY |                 |
 | 000003    | 500xxxxxxxxxxx3AAY |                 |
 
-would result in a directory structure of:
+would result in a directory structure of:<br/>
 ![Directory Structure](https://github.com/jdpond/SalesforceExcelUtilities/blob/main/SFDownloadFiles/docs/ExampleDirectoryStructure.png)
 
 ## Basic Setup
 
 Six things need to be setup - The first two already discussed.
-1. Salesforce Connected App in the Org
-1. User with Appropriate permissions and access to the Connected App
-1. Local Directory Structure with Excel Utility
+1. [A SF REST Connected App)REST API Developer Guide - Quick Start](https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/quickstart.htm)
+1. User with Appropriate permissions to the content document links, the content documents,  and access to the Connected App
+1. [Local Directory Structure with Excel Utility in "working" directory](#directory-structure)
 1. [Configure SFDownloadFiles Authentication Configuration File](#configure-sfdownloadfiles-authentication-configuration-file)
 1. [Configure SFDownloadFiles Configuration Tables](#configure-sfdownloadfiles-configuration-tables)
 1. [Configure List of Object Links and Download Directories](#list-of-object-links-and-download-directories)
@@ -63,7 +63,7 @@ Download and copy the Excel Macro Workbook into the working directory of the abo
 
 The authentication file contains information necessary to make and maintain an API REST Connection using OAUTH2.  The information necessary to complete this file is a combination of User Authentication and Connection Authentication.
 
-There is a Connection Authentication information template (JSON format) which should be used to create the Connection configuration file (Default: ../[root]/SFDownloadConfig.json).  This file is found in the [root] folder to help prevent it from being accidently sent to the discovery recipient when the information is packaged.
+There is a [Connection Authentication information template (JSON format)](https://github.com/jdpond/SalesforceExcelUtilities/blob/main/SFDownloadFiles/SFDownloadConfig.json.template) which should be used to create the Connection configuration file (Default: ../[root]/SFDownloadConfig.json).  This file is found in the [root] folder to help prevent it from being accidently sent to the discovery recipient when the information is packaged.
 
 There are two kinds of Connection Authentication information in this configuration file; User and App authentication.
 

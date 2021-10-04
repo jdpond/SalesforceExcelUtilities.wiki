@@ -1,12 +1,16 @@
+Excel Utilities to facilitate Salesforce interaction including:
+* [Download all files related to lists of Objects into structured directories](#sfdownloadfiles) [(SFDownloadFiles User Guide)](https://github.com/jdpond/SalesforceExcelUtilities/wiki/SFDownloadFiles-User-Guide)
+* [Conversion formulas for use with MS Excel](#sfconversionsexceladdin) Convert between long and short IDs
+
 # SFDownloadFiles
 
-An Excel Utility to download multiple files of all types from salesforce into a structured directory.
+SFDownloadFiles is an Excel Utility to download multiple files of all types from salesforce into a structured directory.
 
-This utility was created to provide the capability to create a report of objects (Usually Cases) and use that report to download all files related to those objects into a structured directory with a folder for each object's files.
+This utility was created to use a report of objects (Usually Cases) to download all files related to those objects into a structured directory with a folder for each object's files.
 
 It works just as well if you just have a list of Content Document Links, or if you want, to download all files into the same directory.
 
-For installation, configuration, and using this utility, see [SFDownloadFiles](https://github.com/jdpond/SFUtilitiesForExcel/SFDownloadFiles/blob/main/README.md)
+For installation, configuration, and using this utility, see [SFDownloadFiles](https://github.com/jdpond/SFConversionsForExcel/wiki/SFDownloadFiles-User-Guide)
 
 # SFconversionsExcelAddin
 

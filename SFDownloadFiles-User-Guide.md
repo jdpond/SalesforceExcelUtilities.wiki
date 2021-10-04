@@ -11,6 +11,7 @@ Basically, if you give it a list of objects that you want all files related to t
 
 ## PREREQUISITES
 1. Microsoft Excel (Business professional preferred)
+1. [Enable Excel Addins for HTTP Requests, JSON Parsing, and File/Directory Handling](#enable-excel-addins-for-http-requests-json-parsing-and-filedirectory-handling)
 1. Microsoft workstation (it may work on crApples, but don't bet on it)
 1. [A SF REST Connected App)REST API Developer Guide - Quick Start](https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/quickstart.htm)
 1. A Salesforce account capable of OATH2 and Password and Token for that account (View Profile-->Settings-->My Personal Information-->Reset My Security Token 
@@ -53,12 +54,12 @@ Six things need to be setup - The first two already discussed.
 1. Salesforce Connected App in the Org
 1. User with Appropriate permissions and access to the Connected App
 1. Local Directory Structure with Excel Utility
-1. SFDownloadFiles Authentication Configuration File
-1. SFDownloadFiles Configuration Tables
-1. List of Object Links and Download Directories
+1. [Configure SFDownloadFiles Authentication Configuration File](#configure-sfdownloadfiles-authentication-configuration-file)
+1. [Configure SFDownloadFiles Configuration Tables](#configure-sfdownloadfiles-configuration-tables)
+1. [Configure List of Object Links and Download Directories](#list-of-object-links-and-download-directories)
 ### Local Directory Structure with Excel Utility
 Download and copy the Excel Macro Workbook into the working directory of the above Structure (.e.g, ../[root]/[working})
-### SFDownloadFiles Authentication Configuration File
+### Configure SFDownloadFiles Authentication Configuration File
 
 The authentication file contains information necessary to make and maintain an API REST Connection using OAUTH2.  The information necessary to complete this file is a combination of User Authentication and Connection Authentication.
 
@@ -69,9 +70,44 @@ There are two kinds of Connection Authentication information in this configurati
 The connection information is found in the OATH2(API (Enable OAuth Settings)-->Enable OAuth Settings) Connected App you set up previously.  I find it easiest to go to the App Manager in setup, select the connection, then click "View" in the drop-down.
 
 The User Authentication information can be found in the User Settings and the "My Security Token" which is sent to that user when requested from within View Profile-->My Personal Information-->Reset My Security Token.
-### SFDownloadFiles Configuration Tables
+### Configure SFDownloadFiles Configuration Tables
 These Configuration tables can be found on the "SFDownload Parameters" worksheet in the SFDOWNLOAD_GLOBALPARAMS and the SFDOWNLOAD_SOURCESETTINGS Tables.  Do not change the name of this worksheets, the names of the tables, or the names of the parameters.  This sheet is protected so (by default) you can only change the parameter values themselves.
 
-These parameters will work for the basic, un-modified download.  For advanced usage, see Advanced Features
+These parameters will work for the basic, un-modified download.  For advanced usage, see [Advanced Features](#advanced-features)
+
+### Configure List of Object Links and Download Directories
+
+You can create a basic table of Object links by clicking the "Download Files" to create a template table on a template worksheet, (Linked Entity Table) if one does not already exist.
+
+Once you load the list of Object Ids into that table (in the "LinkedEndityId" column), you can get fancy by adding directory information for each Related Object.
+
+## Run The Utility
+
+Once you've complete all configuration, go to the "SFDownload Parameters" sheet and click on the "Download Files" button.  By default, this will create supplementary sheets to further identify which files should be downloaded, create any specified directory (if files are loaded there), and fill out the "Associated Files" column to indicate how many files were loaded for each and a link to the directory they were loaded into.  If the directories exist, files will be loaded into them.  If there are already files in those directories (or files with the same name), new versions will be created and the existing files left intact.  If configured to load multiple versions, all files except the IsLatest will add the version to the file name when downloaded.
+
+File names may be adjusted automatically to allow storage on a Microsoft station or server - invalid characters are modified to "-".
+
+## Before You Distribute - Clean the System
+
+You will generally not want to distribute some of the auxiliary information created for your use in inventorying the downloaded information, so it is best to clean out once you're sure you have what you were looking for.  This includes the following which can be done with the "Clean Up for Transfer" Button:
+1. Remove inventory sheets
+1. Remove macros
+1. Convert to .xlsx
+1. Delete old .xlsm (Optional)
+
+You may also want to remove any remaining columns unnecessary to the recipient manually.
+
+1. (optional) create a new zip file from everything in the [working] directory
+2. Make sure you do NOT include the Connection Configuration JSON file (.json)
+
+
 ## Advanced Features
 
+
+## Enable Excel Addins for HTTP Requests, JSON Parsing, and File/Directory Handling
+
+Out of the Box, your version of Excel may need to have add-ins enabled to run this utility.  The fastest way I've found is to go into Developer-->Visual Basic(Microsoft Visual Basics for Applications) and enable those you see in the list below:
+[Get to Add-In Manager](https://github.com/jdpond/SalesforceExcelUtilities/blob/main/SFDownloadFiles/docs/ExcelAddinsManager.png)
+[Make sure these add-ins are enabled](https://github.com/jdpond/SalesforceExcelUtilities/blob/main/SFDownloadFiles/docs/ExcelVBAProjectToolsReferences.png)
+
+**Note**: If the **Developer **tab doesn't show in the ribbon, you can click File > Option > Customize Ribbon, then check Developer in the right pane, and it will display in the ribbon.

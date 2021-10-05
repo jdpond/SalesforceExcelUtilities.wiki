@@ -9,7 +9,7 @@ Originally developed to meet [Legal Discovery Requests](https://blackstone.edu/l
 
 Basically, if you give it a list of objects that you want all files related to those objects extracted, and a directory for each object you would like the files for each object to be loaded into, it will create (or use) the specified sub-directory and use a Salesforce Connected App to download all related files into those sub-directories.
 
-You can run the utility several times and it will accrue addition downloads and intermediate work tables each time.  To start from scratch, you need to delete the created tables and remove the files and directories they were downloaded to.
+You can run the utility several times and it will accrue addition downloads and intermediate work tables each time.  To start from scratch, you need to delete the created tables and remove the downloaded  files and directories.
 
 ## PREREQUISITES
 1. Microsoft Excel (Business professional preferred)

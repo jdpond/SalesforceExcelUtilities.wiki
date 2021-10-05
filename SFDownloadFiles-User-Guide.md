@@ -9,6 +9,8 @@ Originally developed to meet [Legal Discovery Requests](https://blackstone.edu/l
 
 Basically, if you give it a list of objects that you want all files related to those objects extracted, and a directory for each object you would like the files for each object to be loaded into, it will create (or use) the specified sub-directory and use a Salesforce Connected App to download all related files into those sub-directories.
 
+You can run the utility several times and it will accrue addition downloads and intermediate work tables each time.  To start from scratch, you need to delete the created tables and remove the files and directories they were downloaded to.
+
 ## PREREQUISITES
 1. Microsoft Excel (Business professional preferred)
 1. [Enable Excel Addins for HTTP Requests, JSON Parsing, and File/Directory Handling](#enable-excel-addins-for-http-requests-json-parsing-and-filedirectory-handling)
@@ -35,7 +37,7 @@ File Directories are often sub-directories of the working directory.  If used li
 
 `../AllDownloadRoot/ThisRequest/[file directories]`
 
-The Connection Configuration file would be resident in the [root] folder ("AllDownloadRoot"), The SFDownloadFiles.xlsm file (or whatever you choose to rename it to) would be in the [working] directory ("ThisRequest"), and when the workbook is run, a directory for each entry as found in the Directory Column is created and all files relating to that object ID are loaded into that directory.
+The Connection Configuration file would be resident in the [root] folder ("AllDownloadRoot"), The [SFDownloadFiles.xlsm](https://github.com/jdpond/SalesforceExcelUtilities/blob/main/SFDownloadFiles/SFDownloadFiles.xlsm) file (or whatever you choose to rename it to) would be in the [working] directory ("ThisRequest"), and when the workbook is run, a directory for each entry as found in the Directory Column is created and all files relating to that object ID are loaded into that directory.
 
 So for the following (which is 3 Case Ids putting all documents related to each in the Directory defined by the CaseNumber
 
@@ -102,6 +104,41 @@ You may also want to remove any remaining columns unnecessary to the recipient m
 
 
 ## Advanced Features
+The coolest part of this utility is the ability to use reports generated on Salesforce, Exported as Excel file, then modify the configuration to use the appropriate columns.  To us an example, an executive wants to see all the issues (cases) submitted about a certain product line along with any documentation submitted with those issues.  To do this, you would need to add add the ID of the Case to the report and probably the case number, along with any other fields (such as Description, submitted date, . . .).  You would copy the exported spreadsheet into the Excel Utility (SFDownloadFiles.xlsm) and then configure the parameters below.  You end up with a complete report with a column at the end that allows you to see how many files were related to that case, and when you click on it, takes you to the directory where they are held.
+
+### Global Settings
+These are settings that determine globally how the document downloads will be performed
+#### SF_Connection_Credentials
+This specifies the name of the file located in the root directory - the one above the working directory where [SFDownloadFiles.xlsm](https://github.com/jdpond/SalesforceExcelUtilities/blob/main/SFDownloadFiles/SFDownloadFiles.xlsm) is located.  There is a template for this JSON file [here](https://github.com/jdpond/SalesforceExcelUtilities/blob/main/SFDownloadFiles/SFDownloadConfig.json.template) with embedded instructions.
+#### SF_API_Version
+The API version you wish to use to download from the target org in the format vXX.0 (example, v52.0)
+SF_DOWNLOAD_SNOTE
+SNOTE files (comments, etal) can also be downloaded.  Set to false to disable this capability.  Note:  When you download SNOTE files, they will be converted and stored as .html files.
+#### SF_Latest_Version_Only
+[SFDownloadFiles](https://github.com/jdpond/SalesforceExcelUtilities/blob/main/SFDownloadFiles/SFDownloadFiles.xlsm) will download all versions of the files using the naming convention of [filename](V[version#]).[extension] unless this value is set to true.  Then it will only load the latest version and not modify the filename.
+SF_JSON_DEBUG
+This is more for debugging and should normally not be used.  It will create a detailed log file of the interactions with the Salesforce org - which can get long and messy if not needed.
+
+### Source Table Settings
+
+#### SF_Linked_Table_Name
+You can use any table you want to define which files related to specified objects should be downloaded.  Simply modify this parameter in the table.
+#### Local_CDL_Table_Name
+An intermediate sheet and table are created to sustain the relationship between the original object and the Content Version eventually downloaded.  This is the list of Content Data Links (CDLs) which are indicated in the Linked Table
+#### Local_CV_Table_Name
+The actual table of Content Version information (intermediate product) and sheet which is used to create the relationship and download the file.
+#### SF_LinkedID_Column
+This is the name of the column in which the RecordId of the related objects is stored.  It must contain only record ids and those record ids must be a valid type for relating documents.  If this Id is a Content Document Link ID type, only the versions related to that CDL will be downloaded.  Otherwise, it will select and download all files related to that object.
+#### Local_Relative_Directory_Column
+This allows you to create a unique directory for each object, and thereby logically segregate the downloaded files for viewing.  A normal use of this might be the CaseNumber, so that all files related to a particular case are loaded into the same directory.  The utility will build this directory relative to the working directory of the [SFDownloadFiles.xlsm](https://github.com/jdpond/SalesforceExcelUtilities/blob/main/SFDownloadFiles/SFDownloadFiles.xlsm)
+#### Local_Relative_Directory_Count_Column
+If you specify this, that column will be used to contain the count of files downloaded for the ObjectId in the LinkedID column and create a hyperlink which can be clicked on to go directly to that directory specified in the Local Relative Directory Column
+#### SF_Linked_Worksheet_Name
+This is used to create a template worksheet with a template linked object ID table in it if one doesn't already exist.
+#### Local_CDL_Worksheet_Name
+If you run the download multiple times, it will NOT overwrite existing information.  Instead it creates a versioned sheet for each intermediate run.
+#### Local_CV_Worksheet_Name
+If you run the download multiple times, it will NOT overwrite existing information.  Instead it creates a versioned sheet for each intermediate run.
 
 
 ## Enable Excel Addins for HTTP Requests, JSON Parsing, and File/Directory Handling

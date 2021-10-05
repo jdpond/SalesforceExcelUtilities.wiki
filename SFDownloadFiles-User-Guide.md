@@ -148,8 +148,8 @@ If you run the download multiple times, it will NOT overwrite existing informati
 
 ## Enable Excel Addins for HTTP Requests, JSON Parsing, and File/Directory Handling
 
-Out of the Box, your version of Excel may need to have add-ins enabled to run this utility.  The fastest way I've found is to go into Developer-->Visual Basic(Microsoft Visual Basics for Applications) and enable those you see in the list below:
-[Get to Add-In Manager](https://github.com/jdpond/SalesforceExcelUtilities/blob/main/SFDownloadFiles/docs/ExcelAddinsManager.png)
-[Make sure these add-ins are enabled](https://github.com/jdpond/SalesforceExcelUtilities/blob/main/SFDownloadFiles/docs/ExcelVBAProjectToolsReferences.png)
+Out of the Box, your version of Excel may need to have add-ins enabled to run this utility.  The fastest way I've found is to go into Developer-->Visual Basic(Microsoft Visual Basics for Applications) and enable those you see in the list below:<br/>
+![Get to Add-In Manager](https://github.com/jdpond/SalesforceExcelUtilities/blob/main/SFDownloadFiles/docs/ExcelAddinsManager.png)
+![Make sure these add-ins are enabled](https://github.com/jdpond/SalesforceExcelUtilities/blob/main/SFDownloadFiles/docs/ExcelVBAProjectToolsReferences.png)
 
 **Note**: If the **Developer **tab doesn't show in the ribbon, you can click File > Option > Customize Ribbon, then check Developer in the right pane, and it will display in the ribbon.

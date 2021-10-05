@@ -1,6 +1,9 @@
 
 SFDownloadFiles is an Excel Utility to download multiple files of all types from salesforce into a structured directory.
 
+What if you could create a report on Salesforce, Export that report, then use it to download all the files related to the objects in that report?<br/>
+![Report After Download](https://github.com/jdpond/SalesforceExcelUtilities/blob/main/SFDownloadFiles/docs/ReportWithDownloads.png)
+
 This utility was created to use a report of objects (Usually Cases) to download all files related to those objects into a structured directory with a folder for each object's files.
 
 It works just as well if you just have a list of Content Document Links, or if you want, to download all files into the same directory.
@@ -120,6 +123,8 @@ SF_JSON_DEBUG
 This is more for debugging and should normally not be used.  It will create a detailed log file of the interactions with the Salesforce org - which can get long and messy if not needed.
 
 ### Source Table Settings
+By defining what you want to use to guide the downloads, you can use existing reports or even a report you've created externally (even if it's just two columns of "Directory" and "LinkedObjectId".  To do the download of the report shown above, 3 parameters were modified:<br/>
+[Changed Parameters for Exported Salesforce Report](https://github.com/jdpond/SalesforceExcelUtilities/blob/main/SFDownloadFiles/docs/SFDownloadFilesConfiguration.png)
 
 #### SF_Linked_Table_Name
 You can use any table you want to define which files related to specified objects should be downloaded.  Simply modify this parameter in the table.

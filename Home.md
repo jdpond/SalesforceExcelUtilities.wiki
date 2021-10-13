@@ -4,7 +4,7 @@ Excel Utilities to facilitate Salesforce interaction including:
 
 # SFDownloadFiles
 
-[A video demonstration and walkthrough](https://youtu.be/-j5OUeVt2Wk) of this utility.
+Watch [A video demonstration and walkthrough](https://youtu.be/-j5OUeVt2Wk) of this utility.
 
 SFDownloadFiles is an Excel Utility to download multiple files of all types from salesforce into a structured directory.
 

@@ -115,7 +115,7 @@ These are settings that determine globally how the document downloads will be pe
 This specifies the name of the file located in the root directory - the one above the working directory where [SFDownloadFiles.xlsm](https://github.com/jdpond/SalesforceExcelUtilities/blob/main/SFDownloadFiles/SFDownloadFiles.xlsm) is located.  There is a template for this JSON file [here](https://github.com/jdpond/SalesforceExcelUtilities/blob/main/SFDownloadFiles/SFDownloadConfig.json.template) with embedded instructions.
 #### SF_API_Version
 The API version you wish to use to download from the target org in the format vXX.0 (example, v52.0)
-####SF_DOWNLOAD_SNOTE
+#### SF_DOWNLOAD_SNOTE
 SNOTE files (comments, etal) can also be downloaded.  Set to false to disable this capability.  Note:  When you download SNOTE files, they will be converted and stored as .html files.
 #### SF_Latest_Version_Only
 [SFDownloadFiles](https://github.com/jdpond/SalesforceExcelUtilities/blob/main/SFDownloadFiles/SFDownloadFiles.xlsm) will download all versions of the files using the naming convention of [filename](V[version#]).[extension] unless this value is set to true.  Then it will only load the latest version and not modify the filename.

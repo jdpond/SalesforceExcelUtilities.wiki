@@ -147,6 +147,14 @@ If you run the download multiple times, it will NOT overwrite existing informati
 #### Local_CV_Worksheet_Name
 If you run the download multiple times, it will NOT overwrite existing information.  Instead it creates a versioned sheet for each intermediate run.
 
+## Easter Egg - SF_LoadCommentsFromNotes
+This Macro can be found and executed in the Macros.  After you have downloaded all of the files/notes you need, you can use this macro to convert and snote back into something usable in a text field such as a comment, description, . . .
+
+It uses the information in the Content Version Table created by SFDownloadFiles (before cleaning out for transfer), and creates a "Comment" field with the text converted from the HTML downloaded as an snote.  You can then use this field to update or create a new comment or field with DataLoader or your other favorite tool.
+
+Note:  There is a 32,767 character limit for SF text fields, and any excess will be truncated.
+
+To use it, make sure the Content Version Table table has been created and is referenced appropriately in the setup parameters, then just run the macro.  If a "Comments" column does not exist in the table, it will automatically create same.
 
 ## Enable Excel Addins for HTTP Requests, JSON Parsing, and File/Directory Handling
 

@@ -16,7 +16,7 @@ You can run the utility several times and it will accrue addition downloads and 
 
 ## PREREQUISITES
 1. Microsoft Excel (Business professional preferred)
-1. [Enable Excel Addins for HTTP Requests, JSON Parsing, and File/Directory Handling](#enable-excel-addins-for-http-requests-json-parsing-and-filedirectory-handling)
+1. [Enable Excel Tools References for HTTP Requests, JSON Parsing, and File/Directory Handling](#enable-excel-addins-for-http-requests-json-parsing-and-filedirectory-handling)
 1. Microsoft workstation (it may work on crApples, but don't bet on it)
 1. [A SF REST Connected App)REST API Developer Guide - Quick Start](https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/quickstart.htm)
 1. A Salesforce account capable of OATH2 and Password and Token for that account (View Profile-->Settings-->My Personal Information-->Reset My Security Token 

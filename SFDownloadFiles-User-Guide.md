@@ -151,8 +151,7 @@ If you run the download multiple times, it will NOT overwrite existing informati
 ## Enable Excel Addins for HTTP Requests, JSON Parsing, and File/Directory Handling
 
 Out of the Box, your version of Excel may need to have add-ins enabled to run this utility.  The fastest way I've found is to go into Developer-->Visual Basic(Microsoft Visual Basics for Applications) and enable those you see in the list below:<br/>
-![Get to tools-->References](https://github.com/jdpond/SalesforceExcelUtilities/blob/main/SFDownloadFiles/docs/ExcelAddinsManager.png)
-![Make sure these add-ins are enabled](https://github.com/jdpond/SalesforceExcelUtilities/blob/main/SFDownloadFiles/docs/ExcelVBAProjectToolsReferences.png)
+![Get to tools-->References and Make sure these add-ins are enabled](https://github.com/jdpond/SalesforceExcelUtilities/blob/main/SFDownloadFiles/docs/ExcelVBAProjectToolsReferences.png)
 * Visual Basic for Applications
 * Microsoft Excel 16.0 Library
 * OLE Automation
